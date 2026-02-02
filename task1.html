@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        button {
+            border-radius: 12px;
+            background-color: #000;
+            color: white;
+            padding: 12px 40px;
+            font-size: 21px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .output {
+            background-color: #f9f9f9;
+            border: 2px dotted;
+            max-width: 450px;
+            margin-top: 45px;
+            min-height: 50px;
+            padding: 12px;
+        }
+        .row {
+            background-color: #f8f8f8;
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 15px;
+            border: 1px solid;
+        }
+        table, th, td {
+  border:1px solid black;
+}
+
+.row input {
+    border-radius: 6px;
+    appearance: none;
+    border: 2px solid #FF5722;
+    padding: 7px 20px;
+    margin-left: 15px;
+}
+.container .row:nth-child(odd) {
+    background: #fffcdd;
+    border-bottom: 0;
+    border-top: 0;
+}
+
+    </style>
+</head>
+<body>
+    
+<div class="container">
+
+    <div class="row show-a-message">
+        <h1>1. Create a button. When the button is clicked, show a message on the webpage using JavaScript.</h1>
+        <button>Show a message</button>
+        <div class="output"></div>
+    </div>
+
+        <div class="row checkEvenOdd">
+            <h1>2. Write a program that checks whether a given number is Odd or Even and displays the result on the page. 
+</h1>
+        <label for="">Enter number to check even or odd</label>
+        <input type="number" placeholder="Enter number here">
+        <div class="output"></div>
+    </div>
+
+
+        <div class="row show-numbers">
+        <h1>3. Display numbers on the webpage using a loop.</h1>
+        <button>Show a numbers</button>
+        <div class="output"></div>
+    </div>
+
+            <div class="row show-multiplication">
+        <h1>4. Display numbers from on the webpage using a loop.</h1>
+
+        <label for="">Enter number to get multiplication</label>
+        <input type="number" placeholder="Enter number here">
+
+        <div class="output"></div>
+    </div>
+
+
+            <div class="row ageVerify">
+            <h1>5. Enter Your Age here to verify
+</h1>
+        <label for="">Enter number to check even or odd</label>
+        <input type="number" placeholder="Enter number here">
+        <div class="output"></div>
+    </div>
+
+</div>
+
+
+
+<script>
+
+let showAMessageBtn = document.querySelector('.show-a-message button')
+let showAMessageOutput = document.querySelector('.show-a-message .output')
+
+let showNumbersBtn = document.querySelector('.show-numbers button')
+let showNumbersOutput = document.querySelector('.show-numbers .output')
+
+let evenOddInput = document.querySelector('.checkEvenOdd input')
+let evenOddOutput = document.querySelector('.checkEvenOdd .output')
+
+let ageVerifyInput = document.querySelector('.ageVerify input')
+let ageVerifyOutput = document.querySelector('.ageVerify .output')
+
+let multiplicationInput = document.querySelector('.show-multiplication input')
+let multiplicationOutput = document.querySelector('.show-multiplication .output')
+
+
+showAMessageBtn.addEventListener('click', (el) => {
+    if(!showAMessageOutput.innerHTML.trim()) {
+        showAMessageOutput.innerHTML = '<p>Hello, Good Morning!</p>'
+        showAMessageBtn.textContent = 'Hide the message'
+    } else {
+         showAMessageOutput.innerHTML = ''
+        showAMessageBtn.textContent = 'Show the message'
+    }  
+})
+
+
+evenOddInput.addEventListener('input', (el) => {
+   
+    console.log(evenOddInput.value % 2)
+
+    if(evenOddInput.value % 2 == 0) {
+        //Even
+        evenOddOutput.innerHTML = `<p> ${evenOddInput.value} is an EVEN number. </p>`
+    } else {
+        // Odd
+      evenOddOutput.innerHTML = `<p> ${evenOddInput.value} is an ODD number. </p>`
+
+    }
+    
+})
+
+
+showNumbersBtn.addEventListener('click', (el) => {
+   
+    let numbers =""
+        for (let number = 1; number <= 35; number++) {
+            console.log(number)
+            numbers += " "+ `${number}`
+
+            showNumbersOutput.innerHTML = numbers
+            
+        }
+         
+})
+
+
+multiplicationInput.addEventListener('input', (el) => {
+   
+    console.log(multiplicationInput.value)
+
+    let multiplication = ""
+    for (let index = 1; index <= 10; index++) {
+        
+        multiplication = multiplication + "<br>" + `${index} X ${multiplicationInput.value} = ${index * multiplicationInput.value}`
+    }
+
+    multiplicationOutput.innerHTML = multiplication
+    
+    
+})
+
+ageVerifyInput.addEventListener('input', (el) => {
+   
+    console.log(ageVerifyInput.value)
+
+    if(ageVerifyInput.value < 18) {
+        ageVerifyOutput.innerHTML = `<p> 🚫 Oops! You're only ${ageVerifyInput.value}. <br> This party is 18+ only — come back when you’ve leveled up! </p>`
+    } else if(ageVerifyInput.value == 18) {
+      ageVerifyOutput.innerHTML = `
+    <p>
+      🎉 Boom! Exactly ${ageVerifyInput.value}! <br>
+      Perfect timing — welcome to adulthood 😎
+    </p>`;
+
+    } else {
+              ageVerifyOutput.innerHTML = `
+    <p>
+      🥳 You’re ${ageVerifyInput.value} years young! <br>
+      You’re officially in — enjoy the grown-up zone 🚀
+    </p>`;
+    }
+    
+})
+
+
+</script>
+
+</body>
+</html>
